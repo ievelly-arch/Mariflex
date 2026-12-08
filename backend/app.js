@@ -9,7 +9,7 @@ var indexRouter = require('./routes/index')
 var usersRouter = require('./routes/users')
 var produtosRouter = require('./routes/produtos')
 var pedidosRouter = require('./routes/pedidos')
-
+var funcionariosRouter = require('./routes/funcionarios')
 var app = express()
 
 app.use(logger('dev'))
@@ -55,5 +55,6 @@ app.use('/', indexRouter)
 app.use('/users', usersRouter)
 app.use('/produtos', produtosRouter)
 app.use('/pedidos', pedidosRouter)
+app.use('/funcionarios', funcionariosRouter)
 
 module.exports = app
