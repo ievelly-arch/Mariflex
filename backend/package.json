@@ -14,9 +14,11 @@
     "debug": "~2.6.9",
     "dotenv": "^18.0.9",
     "express": "~4.16.1",
+    "express-rate-limit": "^8.7.5",
     "http-errors": "~1.6.3",
     "jsonwebtoken": "^9.0.3",
     "morgan": "~1.9.1",
+    "nodemailer": "^10.6.4",
     "pug": "^3.0.4"
   },
   "devDependencies": {

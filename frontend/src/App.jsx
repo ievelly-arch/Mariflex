@@ -1,5 +1,6 @@
 
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
+
 import Home from './Componentes/Home/Home'
 import Login from './Componentes/Login/Login'
 import Cadastro from './Componentes/Cadastro/Cadastro'
@@ -14,8 +15,10 @@ import AreaFuncionario from './Componentes/AreaFuncionario/AreaFuncionario'
 function App() {
   return (
     <Routes>
+      {/* Página inicial */}
       <Route path="/" element={<Home />} />
 
+      {/* Login */}
       <Route
         path="/login"
         element={
@@ -25,6 +28,7 @@ function App() {
         }
       />
 
+      {/* Cadastro */}
       <Route
         path="/cadastro"
         element={
@@ -34,6 +38,7 @@ function App() {
         }
       />
 
+      {/* Carrinho: somente clientes */}
       <Route
         path="/carrinho"
         element={
@@ -43,8 +48,10 @@ function App() {
         }
       />
 
+      {/* Catálogo */}
       <Route path="/catalogo" element={<Catalogo />} />
 
+      {/* Perfil: somente clientes */}
       <Route
         path="/perfil"
         element={
@@ -54,6 +61,7 @@ function App() {
         }
       />
 
+      {/* Área do funcionário */}
       <Route
         path="/funcionario"
         element={
@@ -63,7 +71,11 @@ function App() {
         }
       />
 
+      {/* Detalhes do produto */}
       <Route path="/produto/:id" element={<DetalhesProduto />} />
+
+      {/* Qualquer rota inexistente volta para a Home */}
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
 }

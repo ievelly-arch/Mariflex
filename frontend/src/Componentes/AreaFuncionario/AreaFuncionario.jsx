@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+
 import { useNavigate } from 'react-router-dom'
 import {
   House,
@@ -26,18 +26,12 @@ function AreaFuncionario() {
     usuario = null
   }
 
-  useEffect(() => {
-    if (!usuario || usuario.tipo !== 'funcionario') {
-      navigate('/login', { replace: true })
-    }
-  }, [navigate])
-
   function sair() {
     localStorage.removeItem('mariflexUsuario')
     navigate('/login', { replace: true })
   }
 
-  if (!usuario || usuario.tipo !== 'funcionario') {
+  if (!usuario || usuario.tipo !== 'funcionario' || !usuario.token) {
     return null
   }
 
@@ -46,7 +40,6 @@ function AreaFuncionario() {
   return (
     <main className="funcionario-layout">
 
-      {/* MENU LATERAL */}
       <aside className="funcionario-sidebar">
 
         <div className="funcionario-logo">
@@ -103,10 +96,8 @@ function AreaFuncionario() {
 
       </aside>
 
-      {/* CONTEÚDO PRINCIPAL */}
       <section className="funcionario-conteudo" id="inicio">
 
-        {/* CABEÇALHO */}
         <header className="funcionario-topbar">
 
           <span className="topbar-identificacao">
@@ -118,7 +109,6 @@ function AreaFuncionario() {
 
         <div className="funcionario-pagina">
 
-          {/* SAUDAÇÃO COM FOTO E DEGRADÊ CHAMPANHE */}
           <section className="funcionario-boas-vindas">
 
             <div className="boas-vindas-conteudo">
@@ -138,7 +128,6 @@ function AreaFuncionario() {
 
           </section>
 
-          {/* INDICADORES */}
           <section className="funcionario-indicadores">
 
             <article className="indicador-card" id="pedidos">
@@ -179,7 +168,6 @@ function AreaFuncionario() {
 
           </section>
 
-          {/* BANNER MARIFLEX COM FOTO E DEGRADÊ CHAMPANHE */}
           <section className="funcionario-banner" id="empresa">
 
             <div className="banner-conteudo">
@@ -197,7 +185,6 @@ function AreaFuncionario() {
 
           </section>
 
-          {/* ACESSOS */}
           <section className="funcionario-acessos" id="produtos">
 
             <h2>Acesso rápido</h2>

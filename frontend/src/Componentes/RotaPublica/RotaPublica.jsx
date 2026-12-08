@@ -11,8 +11,11 @@ function RotaPublica({ children }) {
     usuario = null
   }
 
-  // Se já estiver autenticado, redireciona para a Home
   if (usuario && usuario.token && usuario.tipo) {
+    if (usuario.tipo === 'funcionario') {
+      return <Navigate to="/funcionario" replace />
+    }
+
     return <Navigate to="/" replace />
   }
 

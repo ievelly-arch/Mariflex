@@ -1,4 +1,3 @@
-
 require('dotenv').config()
 
 var express = require('express')
@@ -17,6 +16,7 @@ app.use(logger('dev'))
 app.use(express.json())
 app.use(express.urlencoded({ extended: false }))
 
+// Configuração de CORS
 app.use((req, res, next) => {
   const origensPermitidas = [
     'http://localhost:5173',
@@ -35,9 +35,10 @@ app.use((req, res, next) => {
   )
 
   res.header(
-  'Access-Control-Allow-Headers',
-  'Origin, X-Requested-With, Content-Type, Accept, Authorization'
-)
+    'Access-Control-Allow-Headers',
+    'Origin, X-Requested-With, Content-Type, Accept, Authorization'
+  )
+
   if (req.method === 'OPTIONS') {
     return res.sendStatus(200)
   }
@@ -49,6 +50,7 @@ app.set('view engine', 'pug')
 app.use(cookieParser())
 app.use(express.static(path.join(__dirname, 'public')))
 
+// Rotas
 app.use('/', indexRouter)
 app.use('/users', usersRouter)
 app.use('/produtos', produtosRouter)

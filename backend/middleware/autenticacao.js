@@ -9,25 +9,34 @@ function autenticacao(req, res, next) {
     })
   }
 
-  const token = cabecalho.split(' ')[1]
+  const partes = cabecalho.split(' ')
+
+  if (partes.length !== 2 || !partes[1]) {
+    return res.status(401).json({
+      mensagem: 'Formato de token inválido.'
+    })
+  }
+
+  if (!process.env.JWT_SECRET) {
+    console.error('JWT_SECRET não foi configurado.')
+
+    return res.status(500).json({
+      mensagem: 'Erro de configuração do servidor.'
+    })
+  }
 
   try {
-    if (!process.env.JWT_SECRET) {
-      console.error('JWT_SECRET não foi configurado.')
-
-      return res.status(500).json({
-        mensagem: 'Erro de configuração do servidor.'
-      })
-    }
-
-    req.usuario = jwt.verify(token, process.env.JWT_SECRET)
-
-    next()
+    req.usuario = jwt.verify(
+      partes[1],
+      process.env.JWT_SECRET
+    )
   } catch (error) {
     return res.status(401).json({
       mensagem: 'Token inválido ou expirado. Faça login novamente.'
     })
   }
+
+  next()
 }
 
 module.exports = autenticacao
