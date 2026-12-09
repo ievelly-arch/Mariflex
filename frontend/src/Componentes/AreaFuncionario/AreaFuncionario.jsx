@@ -1,5 +1,5 @@
 
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {
   House,
   ShoppingBag,
@@ -10,7 +10,8 @@ import {
   ShoppingCart,
   Box,
   ChartColumnIncreasing,
-  UserCircle
+  UserCircle,
+  ShieldCheck
 } from 'lucide-react'
 
 import './AreaFuncionario.css'
@@ -36,6 +37,8 @@ function AreaFuncionario() {
   }
 
   const nome = usuario.nome || 'Funcionário'
+  const ehAdministrador =
+  usuario.cargo?.trim().toLowerCase() === 'administrador'
 
   return (
     <main className="funcionario-layout">
@@ -78,10 +81,32 @@ function AreaFuncionario() {
             <span>Produtos</span>
           </a>
 
+
+{usuario.cargo?.trim().toLowerCase() === 'administrador' && (
+  <Link
+    to="/administracao/funcionarios"
+    className="menu-item"
+  >
+    <UserCircle size={18} />
+    <span>Administrar funcionários</span>
+  </Link>
+)}
+
+
           <a href="#empresa" className="menu-item">
             <CircleHelp size={18} />
             <span>Sobre a Empresa</span>
           </a>
+
+          {ehAdministrador && (
+  <Link
+    to="/administracao/funcionarios"
+    className="menu-item"
+  >
+    <ShieldCheck size={18} />
+    <span>Administrar Funcionários</span>
+  </Link>
+)}
 
         </nav>
 

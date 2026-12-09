@@ -49,15 +49,16 @@ function Login() {
 
       // Guarda o token e os dados necessários para identificar a conta.
       localStorage.setItem(
-        'mariflexUsuario',
-        JSON.stringify({
-          tipo: data.tipo,
-          nome: data.usuario.nome,
-          email: data.usuario.email,
-          cpf: data.usuario.cpf || null,
-          token: data.token,
-        }),
-      )
+  'mariflexUsuario',
+  JSON.stringify({
+    tipo: data.tipo,
+    nome: data.usuario.nome,
+email: data.usuario.email,
+cpf: data.usuario.cpf || null,
+cargo: data.usuario.cargo || null,
+token: data.token,
+  }),
+)
 
       alert(data.mensagem || 'Login realizado com sucesso.')
 
