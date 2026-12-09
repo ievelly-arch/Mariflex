@@ -1,0 +1,259 @@
+
+.administracao-container {
+  min-height: 100vh;
+  padding: 40px 6%;
+  background: #f5f3f0;
+  color: #292323;
+}
+
+.administracao-header {
+  margin-bottom: 30px;
+}
+
+.administracao-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+  color: #792d32;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.administracao-etiqueta {
+  display: block;
+  margin-bottom: 8px;
+  color: #792d32;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.administracao-header h1 {
+  margin: 0 0 10px;
+  font-size: 30px;
+}
+
+.administracao-header p {
+  margin: 0;
+  color: #716969;
+  font-size: 14px;
+}
+
+.administracao-formulario,
+.administracao-listagem {
+  margin-bottom: 25px;
+  padding: 28px;
+  border: 1px solid #e8e3e0;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 3px 12px rgba(40, 25, 25, 0.04);
+}
+
+.administracao-titulo {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 24px;
+  color: #792d32;
+}
+
+.administracao-titulo h2 {
+  margin: 0 0 5px;
+  color: #292323;
+  font-size: 19px;
+}
+
+.administracao-titulo p {
+  margin: 0;
+  color: #716969;
+  font-size: 13px;
+}
+
+.administracao-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.administracao-campos label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #443a3a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.administracao-campos input {
+  width: 100%;
+  height: 45px;
+  padding: 0 13px;
+  border: 1px solid #e8e3e0;
+  border-radius: 7px;
+  outline: none;
+  background: white;
+  color: #292323;
+  font-size: 13px;
+}
+
+.administracao-campos input:focus {
+  border-color: #792d32;
+  box-shadow: 0 0 0 3px rgba(121, 45, 50, 0.08);
+}
+
+.administracao-botao {
+  min-height: 46px;
+  margin-top: 25px;
+  padding: 12px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  border-radius: 7px;
+  background: #792d32;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.administracao-botao:hover {
+  background: #5d2025;
+}
+
+.administracao-botao:disabled,
+.administracao-atualizar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.administracao-alerta {
+  margin-bottom: 20px;
+  padding: 14px 17px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.administracao-alerta.erro {
+  border: 1px solid #efcaca;
+  background: #fff0f0;
+  color: #a32929;
+}
+
+.administracao-alerta.sucesso {
+  border: 1px solid #c7e5d1;
+  background: #effaf2;
+  color: #267343;
+}
+
+.administracao-listagem-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.administracao-atualizar {
+  min-height: 40px;
+  padding: 9px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #e8e3e0;
+  border-radius: 7px;
+  background: white;
+  color: #792d32;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.administracao-atualizar:hover {
+  background: #f5f3f0;
+}
+
+.administracao-busca {
+  height: 44px;
+  margin-bottom: 20px;
+  padding: 0 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #e8e3e0;
+  border-radius: 7px;
+  color: #716969;
+}
+
+.administracao-busca input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #292323;
+  font-size: 13px;
+}
+
+.administracao-tabela-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.administracao-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.administracao-tabela th {
+  padding: 14px 12px;
+  border-bottom: 1px solid #e8e3e0;
+  background: #f8f6f3;
+  color: #792d32;
+  white-space: nowrap;
+}
+
+.administracao-tabela td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #eee9e5;
+  color: #514848;
+}
+
+.administracao-tabela tbody tr:hover {
+  background: #faf8f6;
+}
+
+.administracao-vazio {
+  padding: 25px;
+  text-align: center;
+  color: #716969;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .administracao-container {
+    padding: 25px 4%;
+  }
+
+  .administracao-formulario,
+  .administracao-listagem {
+    padding: 20px 15px;
+  }
+
+  .administracao-campos {
+    grid-template-columns: 1fr;
+  }
+
+  .administracao-listagem-topo {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .administracao-header h1 {
+    font-size: 25px;
+  }
+}
