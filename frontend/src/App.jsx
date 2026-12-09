@@ -11,6 +11,9 @@ import DetalhesProduto from './Componentes/DetalhesProduto/DetalhesProduto'
 import RotaProtegida from './Componentes/RotaProtegida/RotaProtegida'
 import RotaPublica from './Componentes/RotaPublica/RotaPublica'
 import AreaFuncionario from './Componentes/AreaFuncionario/AreaFuncionario'
+import RotaAdministrador from './Componentes/RotaAdministrador/RotaAdministrador'
+import AdministracaoFuncionarios from './Componentes/Administracao/AdministracaoFuncionarios'
+import RotaAdministrador from './Componentes/RotaAdministrador/RotaAdministrador'
 
 function App() {
   return (
@@ -71,13 +74,43 @@ function App() {
         }
       />
 
-      {/* Detalhes do produto */}
+           {/* Detalhes do produto */}
       <Route path="/produto/:id" element={<DetalhesProduto />} />
+
+      {/* Administração: somente administradores */}
+      <Route
+        path="/administracao/funcionarios"
+        element={
+          <RotaAdministrador>
+            <div>Página administrativa em desenvolvimento.</div>
+          </RotaAdministrador>
+        }
+      />
+
+      {/* Administração de funcionários: somente administrador */}
+<Route
+  path="/administracao/funcionarios"
+  element={
+    <RotaAdministrador>
+      <AdministracaoFuncionarios />
+    </RotaAdministrador>
+  }
+/>
 
       {/* Qualquer rota inexistente volta para a Home */}
       <Route path="*" element={<Navigate to="/" replace />} />
+<Route
+  path="/administracao/funcionarios"
+  element={
+    <RotaAdministrador>
+      <div>Página administrativa em desenvolvimento.</div>
+    </RotaAdministrador>
+  }
+/>
+
     </Routes>
   )
 }
 
 export default App
+
