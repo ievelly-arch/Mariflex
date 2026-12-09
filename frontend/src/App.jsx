@@ -13,15 +13,12 @@ import RotaPublica from './Componentes/RotaPublica/RotaPublica'
 import AreaFuncionario from './Componentes/AreaFuncionario/AreaFuncionario'
 import RotaAdministrador from './Componentes/RotaAdministrador/RotaAdministrador'
 import AdministracaoFuncionarios from './Componentes/Administracao/AdministracaoFuncionarios'
-import RotaAdministrador from './Componentes/RotaAdministrador/RotaAdministrador'
 
 function App() {
   return (
     <Routes>
-      {/* Página inicial */}
       <Route path="/" element={<Home />} />
 
-      {/* Login */}
       <Route
         path="/login"
         element={
@@ -31,7 +28,6 @@ function App() {
         }
       />
 
-      {/* Cadastro */}
       <Route
         path="/cadastro"
         element={
@@ -41,7 +37,6 @@ function App() {
         }
       />
 
-      {/* Carrinho: somente clientes */}
       <Route
         path="/carrinho"
         element={
@@ -51,10 +46,8 @@ function App() {
         }
       />
 
-      {/* Catálogo */}
       <Route path="/catalogo" element={<Catalogo />} />
 
-      {/* Perfil: somente clientes */}
       <Route
         path="/perfil"
         element={
@@ -64,7 +57,6 @@ function App() {
         }
       />
 
-      {/* Área do funcionário */}
       <Route
         path="/funcionario"
         element={
@@ -74,43 +66,23 @@ function App() {
         }
       />
 
-           {/* Detalhes do produto */}
-      <Route path="/produto/:id" element={<DetalhesProduto />} />
+      <Route
+        path="/produto/:id"
+        element={<DetalhesProduto />}
+      />
 
-      {/* Administração: somente administradores */}
       <Route
         path="/administracao/funcionarios"
         element={
           <RotaAdministrador>
-            <div>Página administrativa em desenvolvimento.</div>
+            <AdministracaoFuncionarios />
           </RotaAdministrador>
         }
       />
 
-      {/* Administração de funcionários: somente administrador */}
-<Route
-  path="/administracao/funcionarios"
-  element={
-    <RotaAdministrador>
-      <AdministracaoFuncionarios />
-    </RotaAdministrador>
-  }
-/>
-
-      {/* Qualquer rota inexistente volta para a Home */}
       <Route path="*" element={<Navigate to="/" replace />} />
-<Route
-  path="/administracao/funcionarios"
-  element={
-    <RotaAdministrador>
-      <div>Página administrativa em desenvolvimento.</div>
-    </RotaAdministrador>
-  }
-/>
-
     </Routes>
   )
 }
 
 export default App
-
