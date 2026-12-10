@@ -257,3 +257,75 @@
     font-size: 25px;
   }
 }
+/* Botões de edição de funcionários */
+
+.administracao-acoes-formulario {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.administracao-cancelar,
+.administracao-editar {
+  min-height: 40px;
+  padding: 9px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #e8e3e0;
+  border-radius: 7px;
+  background: white;
+  color: #792d32;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.administracao-cancelar:hover,
+.administracao-editar:hover {
+  background: #f5f3f0;
+}
+
+.administracao-cancelar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.administracao-campos input:disabled {
+  background: #f5f3f0;
+  color: #716969;
+  cursor: not-allowed;
+}
+
+.administracao-tabela td:last-child {
+  white-space: nowrap;
+}
+
+
+.administracao-acoes-tabela {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.administracao-desativar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #dc3545;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.administracao-desativar:hover {
+  background-color: #b02a37;
+}

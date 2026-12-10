@@ -19,7 +19,8 @@ router.get('/', administrador, async (req, res) => {
         telefone_funcionario: true,
         email: true,
         salario: true,
-        empresa_idempresa: true
+        empresa_idempresa: true,
+        ativo: true
       },
       orderBy: {
         nome: 'asc'
@@ -365,5 +366,58 @@ router.put('/:cpf', administrador, async (req, res) => {
     })
   }
 })
+
+
+// DESATIVAR FUNCIONÁRIO
+router.patch('/:cpf/desativar', administrador, async (req, res) => {
+  try {
+    const cpf = req.params.cpf
+
+    const funcionario = await prisma.funcionario.findUnique({
+      where: {
+        CPF_funcionario: cpf
+      }
+    })
+
+    if (!funcionario) {
+      return res.status(404).json({
+        mensagem: 'Funcionário não encontrado.'
+      })
+    }
+
+    if (funcionario.cargo.trim().toLowerCase() === 'administrador') {
+      return res.status(403).json({
+        mensagem: 'A conta administrativa não pode ser desativada.'
+      })
+    }
+
+    if (!funcionario.ativo) {
+      return res.status(400).json({
+        mensagem: 'Este funcionário já está desativado.'
+      })
+    }
+
+    await prisma.funcionario.update({
+      where: {
+        CPF_funcionario: cpf
+      },
+      data: {
+        ativo: false
+      }
+    })
+
+    return res.status(200).json({
+      mensagem: 'Funcionário desativado com sucesso.'
+    })
+
+  } catch (error) {
+    console.error('Erro ao desativar funcionário:', error)
+
+    return res.status(500).json({
+      mensagem: 'Não foi possível desativar o funcionário.'
+    })
+  }
+})
+
 
 module.exports = router

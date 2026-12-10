@@ -6,7 +6,9 @@ import {
   UserPlus,
   Users,
   RefreshCw,
-  Search
+  Search,
+  Pencil,
+  X
 } from 'lucide-react'
 import './AdministracaoFuncionarios.css'
 
@@ -31,6 +33,7 @@ function AdministracaoFuncionarios() {
   const [salvando, setSalvando] = useState(false)
   const [mensagem, setMensagem] = useState('')
   const [erro, setErro] = useState('')
+  const [funcionarioEmEdicao, setFuncionarioEmEdicao] = useState(null)
 
   function obterUsuario() {
     try {
@@ -78,6 +81,53 @@ function AdministracaoFuncionarios() {
     }
   }
 
+
+async function desativarFuncionario(funcionario) {
+  const confirmar = window.confirm(
+    `Deseja realmente desativar o funcionário ${funcionario.nome}?`
+  )
+
+  if (!confirmar) return
+
+  const usuario = obterUsuario()
+
+  if (!usuario?.token) {
+    setErro('Sua sessão expirou. Faça login novamente.')
+    return
+  }
+
+  setErro('')
+  setMensagem('')
+
+  try {
+    const resposta = await fetch(
+      `${API_URL}/${encodeURIComponent(funcionario.CPF_funcionario)}/desativar`,
+      {
+        method: 'PATCH',
+        headers: {
+          Authorization: `Bearer ${usuario.token}`,
+          'Content-Type': 'application/json'
+        }
+      }
+    )
+
+    const dados = await resposta.json()
+
+    if (!resposta.ok) {
+      throw new Error(
+        dados.mensagem || 'Não foi possível desativar o funcionário.'
+      )
+    }
+
+    setMensagem(dados.mensagem)
+    await carregarFuncionarios()
+
+  } catch (error) {
+    setErro(error.message)
+  }
+}
+
+
   useEffect(() => {
     carregarFuncionarios()
   }, [])
@@ -91,54 +141,104 @@ function AdministracaoFuncionarios() {
     }))
   }
 
+function iniciarEdicao(funcionario) {
+  setFuncionarioEmEdicao(funcionario)
+
+  setFormulario({
+    cpf: funcionario.CPF_funcionario,
+    nome: funcionario.nome || '',
+    cargo: funcionario.cargo || '',
+    telefone: funcionario.telefone_funcionario || '',
+    email: funcionario.email || '',
+    salario: String(funcionario.salario ?? ''),
+    empresa_idempresa: '',
+    senha: ''
+  })
+
+  setMensagem('')
+  setErro('')
+
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+function cancelarEdicao() {
+  setFuncionarioEmEdicao(null)
+  setFormulario({ ...formularioInicial })
+  setMensagem('')
+  setErro('')
+}
+
   async function cadastrarFuncionario(event) {
-    event.preventDefault()
+  event.preventDefault()
 
-    const usuario = obterUsuario()
+  const usuario = obterUsuario()
 
-    if (!usuario?.token) {
-      setErro('Sua sessão expirou. Faça login novamente.')
-      return
-    }
+  if (!usuario?.token) {
+    setErro('Sua sessão expirou. Faça login novamente.')
+    return
+  }
 
-    setSalvando(true)
-    setErro('')
-    setMensagem('')
+  setSalvando(true)
+  setErro('')
+  setMensagem('')
 
-    try {
-      const dadosEnvio = {
-        ...formulario,
-        salario: Number(formulario.salario),
-        empresa_idempresa: Number(formulario.empresa_idempresa)
-      }
+  try {
+    const editando = Boolean(funcionarioEmEdicao)
 
-      const resposta = await fetch(API_URL, {
-        method: 'POST',
+    const dadosEnvio = editando
+      ? {
+          nome: formulario.nome,
+          cargo: formulario.cargo,
+          telefone: formulario.telefone,
+          email: formulario.email,
+          salario: Number(formulario.salario)
+        }
+      : {
+          ...formulario,
+          salario: Number(formulario.salario),
+          empresa_idempresa: Number(formulario.empresa_idempresa)
+        }
+
+    const resposta = await fetch(
+      editando
+        ? `${API_URL}/${encodeURIComponent(funcionarioEmEdicao.CPF_funcionario)}`
+        : API_URL,
+      {
+        method: editando ? 'PUT' : 'POST',
         headers: {
           Authorization: `Bearer ${usuario.token}`,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify(dadosEnvio)
-      })
-
-      const dados = await resposta.json()
-
-      if (!resposta.ok) {
-        throw new Error(
-          dados.mensagem || 'Não foi possível cadastrar o funcionário.'
-        )
       }
+    )
 
-      setMensagem(dados.mensagem || 'Funcionário cadastrado com sucesso!')
-      setFormulario(formularioInicial)
+    const dados = await resposta.json()
 
-      await carregarFuncionarios()
-    } catch (error) {
-      setErro(error.message)
-    } finally {
-      setSalvando(false)
+    if (!resposta.ok) {
+      throw new Error(
+        dados.mensagem || 'Não foi possível salvar os dados.'
+      )
     }
+
+    setMensagem(
+      dados.mensagem ||
+      (editando
+        ? 'Funcionário atualizado com sucesso!'
+        : 'Funcionário cadastrado com sucesso!')
+    )
+
+    setFuncionarioEmEdicao(null)
+    setFormulario({ ...formularioInicial })
+
+    await carregarFuncionarios()
+
+  } catch (error) {
+    setErro(error.message)
+  } finally {
+    setSalvando(false)
   }
+}
 
   const funcionariosFiltrados = funcionarios.filter((funcionario) => {
     const termo = busca.toLowerCase()
@@ -191,8 +291,17 @@ function AdministracaoFuncionarios() {
           <UserPlus size={22} />
 
           <div>
-            <h2>Cadastrar funcionário</h2>
-            <p>Preencha os dados para registrar um novo funcionário.</p>
+            <h2>
+  {funcionarioEmEdicao
+    ? 'Editar funcionário'
+    : 'Cadastrar funcionário'}
+</h2>
+
+<p>
+  {funcionarioEmEdicao
+    ? 'Altere os dados desejados e salve as modificações.'
+    : 'Preencha os dados para registrar um novo funcionário.'}
+</p>
           </div>
         </div>
 
@@ -209,6 +318,7 @@ function AdministracaoFuncionarios() {
                 maxLength={15}
                 placeholder="Digite o CPF"
                 required
+                disabled={Boolean(funcionarioEmEdicao)}
               />
             </label>
 
@@ -275,43 +385,68 @@ function AdministracaoFuncionarios() {
               />
             </label>
 
-            <label>
-              ID da empresa
-              <input
-                type="number"
-                name="empresa_idempresa"
-                value={formulario.empresa_idempresa}
-                onChange={atualizarCampo}
-                min="1"
-                placeholder="ID da empresa no banco"
-                required
-              />
-            </label>
+            {!funcionarioEmEdicao && (
+  <>
+    <label>
+      ID da empresa
+      <input
+        type="number"
+        name="empresa_idempresa"
+        value={formulario.empresa_idempresa}
+        onChange={atualizarCampo}
+        min="1"
+        placeholder="ID da empresa no banco"
+        required
+      />
+    </label>
 
-            <label>
-              Senha inicial
-              <input
-                type="password"
-                name="senha"
-                value={formulario.senha}
-                onChange={atualizarCampo}
-                minLength={8}
-                maxLength={72}
-                placeholder="Mínimo de 8 caracteres"
-                required
-              />
-            </label>
+    <label>
+      Senha inicial
+      <input
+        type="password"
+        name="senha"
+        value={formulario.senha}
+        onChange={atualizarCampo}
+        minLength={8}
+        maxLength={72}
+        placeholder="Mínimo de 8 caracteres"
+        required
+      />
+    </label>
+  </>
+)}
 
           </div>
 
-          <button
-            type="submit"
-            className="administracao-botao"
-            disabled={salvando}
-          >
-            <UserPlus size={18} />
-            {salvando ? 'Cadastrando...' : 'Cadastrar funcionário'}
-          </button>
+          <div className="administracao-acoes-formulario">
+
+  <button
+    type="submit"
+    className="administracao-botao"
+    disabled={salvando}
+  >
+    {funcionarioEmEdicao ? <Pencil size={18} /> : <UserPlus size={18} />}
+
+    {salvando
+      ? 'Salvando...'
+      : funcionarioEmEdicao
+        ? 'Salvar alterações'
+        : 'Cadastrar funcionário'}
+  </button>
+
+  {funcionarioEmEdicao && (
+    <button
+      type="button"
+      className="administracao-cancelar"
+      onClick={cancelarEdicao}
+      disabled={salvando}
+    >
+      <X size={18} />
+      Cancelar edição
+    </button>
+  )}
+
+</div>
 
         </form>
       </section>
@@ -376,6 +511,7 @@ function AdministracaoFuncionarios() {
                   <th>E-mail</th>
                   <th>Telefone</th>
                   <th>Salário</th>
+                  <th>Ações</th>
                 </tr>
               </thead>
 
@@ -396,6 +532,31 @@ function AdministracaoFuncionarios() {
                         }
                       )}
                     </td>
+                   
+<td>
+  <div className="administracao-acoes-tabela">
+    <button
+      type="button"
+      className="administracao-editar"
+      onClick={() => iniciarEdicao(funcionario)}
+    >
+      <Pencil size={15} />
+      Editar
+    </button>
+
+    {funcionario.ativo && (
+      <button
+        type="button"
+        className="administracao-desativar"
+        onClick={() => desativarFuncionario(funcionario)}
+      >
+        <X size={15} />
+        Desativar
+      </button>
+    )}
+  </div>
+</td>
+
                   </tr>
                 ))}
               </tbody>

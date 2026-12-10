@@ -36,6 +36,7 @@ model funcionario {
   salario              Decimal @db.Decimal(10, 2)
   empresa_idempresa    Int
   senha                String  @db.VarChar(255)
+  ativo                Boolean @default(true)
   empresa              empresa @relation(fields: [empresa_idempresa], references: [idempresa], map: "Funcionario_empresa_idempresa_fkey")
 
   @@index([empresa_idempresa], map: "Funcionario_empresa_idempresa_fkey")
@@ -74,7 +75,7 @@ model produto {
   categoria         String            @db.VarChar(50)
   preco             Decimal           @db.Decimal(10, 2)
   empresa_idempresa Int
-  imagem            String?            @db.VarChar(255)
+  imagem            String?            @db.VarChar(500)
   nome              String            @db.VarChar(100)
   itempedido        itempedido[]
   empresa           empresa           @relation(fields: [empresa_idempresa], references: [idempresa], map: "Produto_empresa_idempresa_fkey")
