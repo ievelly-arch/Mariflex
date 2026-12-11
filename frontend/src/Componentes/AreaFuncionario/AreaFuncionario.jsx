@@ -65,12 +65,10 @@ function AreaFuncionario() {
             <House size={18} />
             <span>Início</span>
           </a>
-
-          <a href="#pedidos" className="menu-item">
-            <ShoppingBag size={18} />
-            <span>Pedidos</span>
-          </a>
-
+<Link to="/funcionario/pedidos" className="menu-item">
+  <ShoppingBag size={18} />
+  <span>Pedidos</span>
+</Link>
          <Link to="/funcionario/estoque" className="menu-item">
   <ChartNoAxesColumn size={18} />
   <span>Estoque</span>

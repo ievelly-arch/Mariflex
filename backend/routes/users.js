@@ -315,6 +315,8 @@ router.get('/perfil/:cpf', autenticacao, async (req, res) => {
           idpedido: pedido.idpedido,
           data: pedido.data,
           pagamento: pedido.pagamento,
+          status: pedido.status,
+          status_pagamento: pedido.status_pagamento,
           valor_total: Number(pedido.valor_total),
           itens: itens.map(item => ({
             quantidade: item.quantidade,

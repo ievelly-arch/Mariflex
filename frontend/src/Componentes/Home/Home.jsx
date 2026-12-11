@@ -126,12 +126,12 @@ function Home() {
               </Link>
             )}
 
-            <button type="button" className="header-action" aria-label="Favoritos">
+            <Link to="/favoritos" className="header-action" aria-label="Favoritos">
               <svg className="header-icon favorite-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20.8 8.7c0 4.2-8.8 10.1-8.8 10.1S3.2 12.9 3.2 8.7A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.8 2.3Z" />
               </svg>
               <small>Favoritos</small>
-            </button>
+            </Link>
 
             <Link to="/carrinho" className="header-action cart" aria-label="Carrinho">
               <svg className="header-icon cart-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -149,6 +149,7 @@ function Home() {
         <nav className="navigation">
           <Link to="/" className="active">Início</Link>
           <Link to="/catalogo">Catálogo</Link>
+          <Link to="/favoritos">♡ Meus favoritos</Link>
           <a href="#categorias">Categorias <span>⌄</span></a>
           <a href="#promocoes">Promoções</a>
           <a href="#pagamento">Formas de Pagamento</a>

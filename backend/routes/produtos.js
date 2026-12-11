@@ -465,7 +465,6 @@ router.put('/:id', autenticacao, verificarFuncionario, async (req, res) => {
           }))
         }
       }
-
       return tx.produto.update({
         where: {
           idprodutos: id
@@ -475,6 +474,9 @@ router.put('/:id', autenticacao, verificarFuncionario, async (req, res) => {
           variacaoproduto: true
         }
       })
+    }, {
+      maxWait: 10000,
+      timeout: 15000
     })
 
     return res.status(200).json({

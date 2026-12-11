@@ -5,6 +5,7 @@ import Home from './Componentes/Home/Home'
 import Login from './Componentes/Login/Login'
 import Cadastro from './Componentes/Cadastro/Cadastro'
 import Carrinho from './Componentes/Carrinho/Carrinho'
+import Favoritos from './Componentes/Favoritos/Favoritos'
 import Catalogo from './Componentes/Catalogo/Catalogo'
 import Perfil from './Componentes/Perfil/perfil'
 import DetalhesProduto from './Componentes/DetalhesProduto/DetalhesProduto'
@@ -15,6 +16,7 @@ import RotaAdministrador from './Componentes/RotaAdministrador/RotaAdministrador
 import AdministracaoFuncionarios from './Componentes/Administracao/AdministracaoFuncionarios'
 import Produtos from './Componentes/Produtos/Produtos'
 import Estoque from './Componentes/Estoque/Estoque'
+import Pedidos from './Componentes/Pedidos/Pedidos'
 
 function App() {
   return (
@@ -49,6 +51,15 @@ function App() {
       />
 
       <Route path="/catalogo" element={<Catalogo />} />
+
+      <Route
+  path="/favoritos"
+  element={
+    <RotaProtegida tipoPermitido="cliente">
+      <Favoritos />
+    </RotaProtegida>
+  }
+/>
 
       <Route
         path="/perfil"
@@ -100,9 +111,19 @@ function App() {
   }
 />
 
+<Route
+  path="/funcionario/pedidos"
+  element={
+    <RotaAdministrador>
+      <Pedidos />
+    </RotaAdministrador>
+  }
+/>
+
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
 }
+
 
 export default App

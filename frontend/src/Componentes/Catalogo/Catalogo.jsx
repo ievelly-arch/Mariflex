@@ -5,6 +5,18 @@ import './Catalogo.css'
 const API_URL = 'http://localhost:3000/produtos'
 const CHAVE_CARRINHO = 'mariflexCarrinho'
 
+const CHAVE_FAVORITOS = 'mariflexFavoritos'
+
+function lerFavoritos() {
+  try {
+    const dados = localStorage.getItem(CHAVE_FAVORITOS)
+    const itens = dados ? JSON.parse(dados) : []
+    return Array.isArray(itens) ? itens : []
+  } catch {
+    return []
+  }
+}
+
 const imagensPorCategoria = {
   Sala: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85',
   Quarto: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=85',
@@ -44,6 +56,27 @@ function Catalogo() {
   const [produtoSelecionado, setProdutoSelecionado] = useState(null)
   const [carrinho, setCarrinho] = useState(lerCarrinho)
 
+  const [favoritos, setFavoritos] = useState(lerFavoritos)
+
+function alternarFavorito(produto) {
+  const jaFavoritado = favoritos.some(
+    (item) => String(item.id) === String(produto.id),
+  )
+
+  const novosFavoritos = jaFavoritado
+    ? favoritos.filter(
+        (item) => String(item.id) !== String(produto.id),
+      )
+    : [...favoritos, produto]
+
+  localStorage.setItem(
+    CHAVE_FAVORITOS,
+    JSON.stringify(novosFavoritos),
+  )
+
+  setFavoritos(novosFavoritos)
+}
+
   useEffect(() => {
     function atualizarCarrinho() {
       setCarrinho(lerCarrinho())
@@ -62,12 +95,14 @@ function Catalogo() {
       if (!resposta.ok) throw new Error(`Erro HTTP ${resposta.status}`)
 
       const dados = await resposta.json()
-      if (!Array.isArray(dados)) {
-        throw new Error('A API não retornou uma lista de produtos.')
-      }
+const listaProdutos = dados.produtos
 
-      setProdutos(
-        dados.map((produto) => {
+if (!Array.isArray(listaProdutos)) {
+  throw new Error('A API não retornou uma lista de produtos.')
+}
+
+setProdutos(
+  listaProdutos.map((produto) => {
           const nome = produto.nome || produto.descricao || 'Produto'
           return {
             id: produto.idprodutos,
@@ -169,6 +204,7 @@ function Catalogo() {
         <nav className="catalogo-nav">
           <Link to="/">Início</Link>
           <a href="#produtos">Produtos</a>
+          <Link to="/favoritos">♡ Meus favoritos</Link>
           <Link to="/login">Entrar</Link>
         </nav>
 
@@ -272,6 +308,25 @@ function Catalogo() {
                         {produto.categoria}
                       </span>
                     </div>
+
+<button
+  type="button"
+  className={`produto-btn-favorito ${
+    favoritos.some((item) => String(item.id) === String(produto.id))
+      ? 'favoritado'
+      : ''
+  }`}
+  onClick={() => alternarFavorito(produto)}
+  aria-label={
+    favoritos.some((item) => String(item.id) === String(produto.id))
+      ? 'Remover dos favoritos'
+      : 'Adicionar aos favoritos'
+  }
+>
+  {favoritos.some((item) => String(item.id) === String(produto.id))
+    ? '♥'
+    : '♡'}
+</button>
 
                     <div className="produto-info">
                       <h3>{produto.nome}</h3>
