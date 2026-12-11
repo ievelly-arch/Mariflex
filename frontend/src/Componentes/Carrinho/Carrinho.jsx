@@ -22,6 +22,14 @@ function lerCarrinho() {
   }
 }
 
+function mesmaVariacao(a, b) {
+  return JSON.stringify(
+    Object.entries(a || {}).sort(([x], [y]) => x.localeCompare(y))
+  ) === JSON.stringify(
+    Object.entries(b || {}).sort(([x], [y]) => x.localeCompare(y))
+  )
+}
+
 function Carrinho() {
   const [itens, setItens] = useState(lerCarrinho)
   const [pagamento, setPagamento] = useState('')
@@ -34,27 +42,36 @@ function Carrinho() {
     localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(itens))
   }, [itens])
 
-  function alterarQuantidade(id, variacao) {
-    setItens((atuais) =>
-      atuais.map((item) =>
-        item.id === id
-          ? {
-              ...item,
-              quantidade: Math.max(
-                1,
-                Number(item.quantidade || 1) + variacao
-              ),
-            }
-          : item
-      )
+ function alterarQuantidade(itemAlvo, variacao, quantidade) {
+  setItens((atuais) =>
+    atuais.map((item) =>
+      item.id === itemAlvo &&
+      mesmaVariacao(item.variacoes, variacao)
+        ? {
+            ...item,
+            quantidade: Math.max(
+              1,
+              Number(item.quantidade || 1) + quantidade
+            ),
+          }
+        : item
     )
-    setMensagem('')
-  }
+  )
+  setMensagem('')
+}
 
-  function removerItem(id) {
-    setItens((atuais) => atuais.filter((item) => item.id !== id))
-    setMensagem('')
-  }
+  function removerItem(itemAlvo, variacao) {
+  setItens((atuais) =>
+    atuais.filter(
+      (item) =>
+        !(
+          item.id === itemAlvo &&
+          mesmaVariacao(item.variacoes, variacao)
+        )
+    )
+  )
+  setMensagem('')
+}
 
   const subtotal = itens.reduce(
     (total, item) =>
@@ -105,10 +122,11 @@ function Carrinho() {
       return
     }
 
-    const itensPedido = itens.map((item) => ({
-      produto_idprodutos: Number(item.id),
-      quantidade: Number(item.quantidade || 1),
-    }))
+   const itensPedido = itens.map((item) => ({
+  produto_idprodutos: Number(item.id),
+  quantidade: Number(item.quantidade || 1),
+  variacoes: item.variacoes || {},
+}))
 
     if (
       itensPedido.some(
@@ -245,7 +263,7 @@ function Carrinho() {
                       <span>Quantidade:</span>
                       <button
                         type="button"
-                        onClick={() => alterarQuantidade(item.id, -1)}
+                        onClick={() => alterarQuantidade(item.id, item.variacoes, -1)}
                         aria-label={`Diminuir quantidade de ${item.nome}`}
                         disabled={carregando}
                       >
@@ -254,7 +272,7 @@ function Carrinho() {
                       <span>{Number(item.quantidade || 1)}</span>
                       <button
                         type="button"
-                        onClick={() => alterarQuantidade(item.id, 1)}
+                        onClick={() => alterarQuantidade(item.id, item.variacoes, 1)}
                         aria-label={`Aumentar quantidade de ${item.nome}`}
                         disabled={carregando}
                       >
@@ -272,7 +290,7 @@ function Carrinho() {
                     <button
                       type="button"
                       className="carrinho-remover"
-                      onClick={() => removerItem(item.id)}
+                      onClick={() => removerItem(item.id, item.variacoes)}
                       disabled={carregando}
                     >
                       Remover

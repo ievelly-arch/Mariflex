@@ -48,6 +48,7 @@ model itempedido {
   preco              Decimal @db.Decimal(10, 2)
   pedido_idpedido    Int
   produto_idprodutos Int
+  variacoes          Json?
   pedido             pedido  @relation(fields: [pedido_idpedido], references: [idpedido], map: "ItemPedido_pedido_idpedido_fkey")
   produto            produto @relation(fields: [produto_idprodutos], references: [idprodutos], map: "ItemPedido_produto_idprodutos_fkey")
 
@@ -77,6 +78,7 @@ model produto {
   empresa_idempresa Int
   imagem            String?            @db.VarChar(500)
   nome              String            @db.VarChar(100)
+  estoque Int @default(0)
   itempedido        itempedido[]
   empresa           empresa           @relation(fields: [empresa_idempresa], references: [idempresa], map: "Produto_empresa_idempresa_fkey")
   variacaoproduto   variacaoproduto[]

@@ -71,27 +71,18 @@ function AreaFuncionario() {
             <span>Pedidos</span>
           </a>
 
-          <a href="#estoque" className="menu-item">
-            <ChartNoAxesColumn size={18} />
-            <span>Estoque</span>
-          </a>
+         <Link to="/funcionario/estoque" className="menu-item">
+  <ChartNoAxesColumn size={18} />
+  <span>Estoque</span>
+</Link>
 
-          <a href="#produtos" className="menu-item">
-            <LayoutGrid size={18} />
-            <span>Produtos</span>
-          </a>
-
-
-{usuario.cargo?.trim().toLowerCase() === 'administrador' && (
-  <Link
-    to="/administracao/funcionarios"
-    className="menu-item"
-  >
-    <UserCircle size={18} />
-    <span>Administrar funcionários</span>
-  </Link>
-)}
-
+         <Link
+  to="/funcionario/produtos"
+  className="menu-item"
+>
+  <LayoutGrid size={18} />
+  <span>Produtos</span>
+</Link>
 
           <a href="#empresa" className="menu-item">
             <CircleHelp size={18} />

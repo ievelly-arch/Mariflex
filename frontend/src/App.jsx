@@ -13,6 +13,8 @@ import RotaPublica from './Componentes/RotaPublica/RotaPublica'
 import AreaFuncionario from './Componentes/AreaFuncionario/AreaFuncionario'
 import RotaAdministrador from './Componentes/RotaAdministrador/RotaAdministrador'
 import AdministracaoFuncionarios from './Componentes/Administracao/AdministracaoFuncionarios'
+import Produtos from './Componentes/Produtos/Produtos'
+import Estoque from './Componentes/Estoque/Estoque'
 
 function App() {
   return (
@@ -79,6 +81,24 @@ function App() {
           </RotaAdministrador>
         }
       />
+
+<Route
+  path="/funcionario/produtos"
+  element={
+    <RotaProtegida tipoPermitido="funcionario">
+      <Produtos />
+    </RotaProtegida>
+  }
+/>
+
+<Route
+  path="/funcionario/estoque"
+  element={
+    <RotaProtegida tipoPermitido="funcionario">
+      <Estoque />
+    </RotaProtegida>
+  }
+/>
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

@@ -41,21 +41,13 @@ function DetalhesProduto() {
       setVariacoesSelecionadas({})
 
       try {
-        const resposta = await fetch(API_URL)
+        const resposta = await fetch(`${API_URL}/${id}`)
 
         if (!resposta.ok) {
           throw new Error('Não foi possível consultar os produtos.')
         }
 
-        const dados = await resposta.json()
-        console.log('Resposta da API:', dados)
-
-        const encontrado = dados.find(
-          (item) => String(item.idprodutos) === String(id),
-          
-        )
-        console.log('Produto encontrado:', encontrado),
-console.log('Variações recebidas:', encontrado?.variacaoproduto)
+       const encontrado = await resposta.json()
 
         if (!encontrado) {
           setErro('Produto não encontrado.')
